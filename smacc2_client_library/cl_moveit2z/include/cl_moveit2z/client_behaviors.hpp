@@ -23,6 +23,7 @@
 #include "client_behaviors/cb_move_end_effector.hpp"
 #include "client_behaviors/cb_move_joints.hpp"
 #include "client_behaviors/cb_move_known_state.hpp"
+#include "client_behaviors/cb_move_cartesian_state.hpp"
 
 // ADVANCED MANIPULATION BEHAVIORS
 #include "client_behaviors/cb_circular_pivot_motion.hpp"

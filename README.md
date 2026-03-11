@@ -149,6 +149,30 @@ ROS 2 Distro | Branch | Build status | Documentation | Released packages
 - `↓smacc2_state_reactor_library` - ...
 - `smacc2_performance_tools` - ...
 
+## Minimal Mode for `my_robot_arm_sm`
+
+If you are developing only `my_robot_arm_sm`, you can reduce package clutter and build time by enabling minimal mode.
+
+From `src/SMACC2`:
+
+```bash
+./scripts/enable_minimal_mode.sh
+```
+
+Build only required packages up to `my_robot_arm_sm`:
+
+```bash
+./scripts/build_my_robot_arm_minimal.sh ~/ros2_ws
+```
+
+Restore full package discovery:
+
+```bash
+./scripts/disable_minimal_mode.sh
+```
+
+In minimal mode, only the required JE arm chain is kept active (core + required clients + target state machine), while reference/demo/performance packages are ignored via `COLCON_IGNORE`.
+
 ## SMACC2 applications
 From it's inception, SMACC2 was written to support the programming of multi-component, complex robots. If your project involves small, solar-powered insect robots, that simply navigate towards a light source, then SMACC2 might not be the right choice for you. But if you are trying to program a robot with a mobile base, a robotic arm, a gripper, two lidar sensors, a gps transceiver and an imu, then you've come to the right place.
 
