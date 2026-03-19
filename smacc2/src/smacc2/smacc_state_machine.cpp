@@ -149,7 +149,18 @@ void ISmaccStateMachine::publishTransition(const SmaccTransitionInfo & transitio
   transitionInfoToMsg(transitionInfo, transitionLogEntry.transition);
   this->transitionLogHistory_.push_back(transitionLogEntry);
 
+  if (transitionCallback_)
+  {
+    transitionCallback_(transitionInfo);
+  }
+
   transitionLogPub_->publish(transitionLogEntry);
+}
+
+void ISmaccStateMachine::setTransitionCallback(
+  std::function<void(const SmaccTransitionInfo &)> callback)
+{
+  transitionCallback_ = std::move(callback);
 }
 
 void ISmaccStateMachine::onInitialize() {}

@@ -22,6 +22,7 @@
 #include <boost/any.hpp>
 #include <map>
 #include <mutex>
+#include <functional>
 
 #include <smacc2/common.hpp>
 #include <smacc2/introspection/introspection.hpp>
@@ -118,6 +119,8 @@ public:
   inline std::shared_ptr<SmaccStateInfo> getCurrentStateInfo() { return currentStateInfo_; }
 
   void publishTransition(const SmaccTransitionInfo & transitionInfo);
+
+  void setTransitionCallback(std::function<void(const SmaccTransitionInfo &)> callback);
 
   /// this function should be implemented by the user to create the orthogonals
   virtual void onInitialize();
@@ -217,6 +220,8 @@ private:
 
   // contains the whole history of transitions of the state machine
   std::vector<smacc2_msgs::msg::SmaccTransitionLogEntry> transitionLogHistory_;
+
+  std::function<void(const SmaccTransitionInfo &)> transitionCallback_;
 
   smacc2::SMRunMode runMode_;
 
